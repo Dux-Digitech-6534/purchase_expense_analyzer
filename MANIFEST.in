@@ -1,0 +1,2 @@
+include README.md
+recursive-include purchase_expense_analyzer *.json *.js *.css *.py *.txt

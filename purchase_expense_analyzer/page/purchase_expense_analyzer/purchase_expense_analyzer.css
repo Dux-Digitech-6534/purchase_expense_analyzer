@@ -1,0 +1,1689 @@
+.pea-full-width-host {
+	width: 100% !important;
+	max-width: none !important;
+	flex: 1 1 auto !important;
+}
+
+.pea-full-width-host > .layout-main-section {
+	width: 100% !important;
+	max-width: none !important;
+}
+
+.purchase-expense-analyzer {
+	--pea-iris: #5c4de6;
+	--pea-iris-soft: #6d5ef6;
+	--pea-iris-deep: #4a3cd0;
+	--pea-iris-tint: rgba(92, 77, 230, 0.1);
+	--pea-cyan: #0e9c8b;
+	--pea-cyan-soft: #0cb4a0;
+	--pea-cyan-tint: rgba(14, 156, 139, 0.12);
+	--pea-rose: #c8475e;
+	--pea-rose-bg: rgba(200, 71, 94, 0.09);
+	--pea-amber: #b0741a;
+	--pea-amber-bg: rgba(176, 116, 26, 0.11);
+	--pea-ok: #15916a;
+	--pea-ok-bg: rgba(21, 145, 106, 0.1);
+	--pea-brand-grad: linear-gradient(90deg, var(--pea-iris) 0%, #4f9fd8 55%, var(--pea-cyan) 100%);
+	--pea-canvas: #f3f4f7;
+	--pea-surface: #fff;
+	--pea-surface-2: #fafafc;
+	--pea-surface-3: #f0f1f5;
+	--pea-text: #1a2030;
+	--pea-muted: #586273;
+	--pea-faint: #8a93a3;
+	--pea-hairline: #e7e9ee;
+	--pea-hairline-2: #dcdfe6;
+	--pea-shadow-card: 0 6px 26px rgba(22, 28, 46, 0.07);
+	--pea-shadow-pop: 0 14px 40px rgba(22, 28, 46, 0.16);
+	--pea-font-ui: Inter, "Geist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	--pea-font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+	min-height: calc(100vh - 110px);
+	margin: -15px;
+	width: calc(100% + 30px);
+	max-width: none;
+	background:
+		radial-gradient(120% 64% at 50% -16%, rgba(92, 77, 230, 0.06), transparent 60%),
+		radial-gradient(80% 50% at 88% 6%, rgba(14, 156, 139, 0.045), transparent 55%),
+		var(--pea-canvas);
+	color: var(--pea-text);
+	font-family: var(--pea-font-ui);
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.purchase-expense-analyzer *,
+.purchase-expense-analyzer *::before,
+.purchase-expense-analyzer *::after {
+	box-sizing: border-box;
+}
+
+.purchase-expense-analyzer .pea-hero {
+	position: relative;
+	padding: 26px 34px 38px;
+	background: linear-gradient(180deg, #f7f8fc 0%, #eef1f6 100%);
+	border-bottom: 1px solid var(--pea-hairline);
+	overflow: hidden;
+}
+
+.purchase-expense-analyzer .pea-hero::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background:
+		radial-gradient(80% 140% at 78% 0%, rgba(14, 156, 139, 0.1), transparent 58%),
+		radial-gradient(75% 130% at 28% -20%, rgba(92, 77, 230, 0.12), transparent 56%);
+	pointer-events: none;
+}
+
+.purchase-expense-analyzer .pea-hero-inner,
+.purchase-expense-analyzer .pea-content {
+	width: 100%;
+	max-width: none;
+	margin: 0;
+	position: relative;
+	z-index: 1;
+}
+
+.purchase-expense-analyzer .pea-content {
+	padding: 24px 32px 34px;
+	display: grid;
+	gap: 20px;
+}
+
+.purchase-expense-analyzer .pea-breadcrumb {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 13px;
+	font-weight: 650;
+	color: var(--pea-faint);
+	margin-bottom: 24px;
+}
+
+.purchase-expense-analyzer .pea-breadcrumb b {
+	color: var(--pea-text);
+}
+
+.purchase-expense-analyzer .pea-user-greeting {
+	display: inline-flex;
+	align-items: center;
+	margin: 0 0 14px;
+	padding: 7px 12px;
+	border: 1px solid color-mix(in srgb, var(--pea-cyan) 22%, transparent);
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.72);
+	color: var(--pea-cyan);
+	font-size: 13px;
+	font-weight: 800;
+	box-shadow: 0 8px 22px rgba(22, 28, 46, 0.06);
+}
+
+.purchase-expense-analyzer .pea-eyebrow,
+.purchase-expense-analyzer .pea-panel-eyebrow {
+	font-size: 11px;
+	line-height: 1;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--pea-iris);
+	font-weight: 800;
+	margin-bottom: 10px;
+}
+
+.purchase-expense-analyzer .pea-build-marker {
+	display: inline-flex;
+	margin-left: 10px;
+	padding: 3px 8px;
+	border: 1px solid color-mix(in srgb, var(--pea-iris) 24%, transparent);
+	border-radius: 999px;
+	background: var(--pea-iris-tint);
+	color: var(--pea-iris);
+	font-size: 10px;
+	font-weight: 800;
+	letter-spacing: 0;
+	text-transform: none;
+	vertical-align: middle;
+}
+
+.purchase-expense-analyzer .pea-title-row {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 18px;
+}
+
+.purchase-expense-analyzer .pea-header-actions {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 10px;
+	flex: 0 0 auto;
+}
+
+.purchase-expense-analyzer .pea-title-row h1 {
+	margin: 0;
+	color: #111827;
+	font-size: 44px;
+	font-weight: 750;
+	line-height: 1.05;
+	letter-spacing: -0.03em;
+}
+
+.purchase-expense-analyzer .pea-title-row h1 span {
+	background: var(--pea-brand-grad);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+.purchase-expense-analyzer .pea-title-row p {
+	max-width: 780px;
+	margin: 10px 0 0;
+	color: var(--pea-muted);
+	font-size: 15px;
+}
+
+.purchase-expense-analyzer .pea-card {
+	position: relative;
+	overflow: hidden;
+	background: var(--pea-surface);
+	border: 1px solid var(--pea-hairline);
+	border-radius: 12px;
+	box-shadow: var(--pea-shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.purchase-expense-analyzer .pea-filter-card {
+	padding: 22px 24px;
+}
+
+.purchase-expense-analyzer .pea-filter-card::before,
+.purchase-expense-analyzer .pea-drawer::before,
+.purchase-expense-analyzer .pea-modal::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	right: 0;
+	left: 0;
+	height: 2px;
+	background: var(--pea-brand-grad);
+	opacity: 0.75;
+}
+
+.purchase-expense-analyzer .pea-filter-grid {
+	display: grid;
+	grid-template-columns:
+		minmax(240px, 1.05fr)
+		minmax(210px, 0.9fr)
+		minmax(360px, 2.2fr)
+		minmax(180px, 0.85fr)
+		minmax(150px, auto)
+		minmax(100px, auto);
+	gap: 16px;
+	align-items: end;
+	width: 100%;
+}
+
+.purchase-expense-analyzer .pea-filter-grid > * {
+	min-width: 0 !important;
+}
+
+.purchase-expense-analyzer .pea-field,
+.purchase-expense-analyzer .pea-control,
+.purchase-expense-analyzer .frappe-control {
+	min-width: 0;
+}
+
+.purchase-expense-analyzer .pea-control .frappe-control {
+	margin-bottom: 0;
+}
+
+.purchase-expense-analyzer .pea-control .control-label,
+.purchase-expense-analyzer .pea-field label:first-child,
+.purchase-expense-analyzer .control-label {
+	display: block;
+	height: 18px;
+	line-height: 18px;
+	margin: 0 0 8px;
+	color: var(--pea-muted);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.purchase-expense-analyzer .pea-control .form-control,
+.purchase-expense-analyzer .pea-input,
+.purchase-expense-analyzer .pea-textarea {
+	width: 100%;
+	border: 1px solid var(--pea-hairline-2);
+	border-radius: 10px;
+	background: var(--pea-surface);
+	color: var(--pea-text);
+	outline: 0;
+	box-shadow: none;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.purchase-expense-analyzer .control-input,
+.purchase-expense-analyzer .input-with-feedback,
+.purchase-expense-analyzer .link-field,
+.purchase-expense-analyzer .awesomplete,
+.purchase-expense-analyzer .awesomplete > input,
+.purchase-expense-analyzer input[type="text"],
+.purchase-expense-analyzer input[type="search"],
+.purchase-expense-analyzer select,
+.purchase-expense-analyzer .pea-control .form-control,
+.purchase-expense-analyzer .pea-input {
+	height: 44px !important;
+	min-height: 44px !important;
+	width: 100% !important;
+	box-sizing: border-box !important;
+}
+
+.purchase-expense-analyzer .control-input input,
+.purchase-expense-analyzer .form-control,
+.purchase-expense-analyzer .input-with-feedback,
+.purchase-expense-analyzer .pea-input {
+	height: 44px !important;
+	min-height: 44px !important;
+	border-radius: 12px !important;
+	padding: 0 14px !important;
+}
+
+.purchase-expense-analyzer .pea-select {
+	min-width: 260px;
+	appearance: auto;
+}
+
+.purchase-expense-analyzer .pea-textarea {
+	min-height: 86px;
+	padding: 10px 12px;
+	resize: vertical;
+}
+
+.purchase-expense-analyzer .pea-control .form-control:focus,
+.purchase-expense-analyzer .pea-input:focus,
+.purchase-expense-analyzer .pea-textarea:focus {
+	border-color: var(--pea-iris);
+	box-shadow: 0 0 0 3px var(--pea-iris-tint);
+}
+
+.purchase-expense-analyzer .pea-check-field {
+	display: flex !important;
+	flex-direction: column;
+	justify-content: flex-end;
+}
+
+.purchase-expense-analyzer .pea-check-field {
+	height: 70px !important;
+}
+
+.purchase-expense-analyzer .pea-fuzzy-field {
+	height: 44px !important;
+	display: flex !important;
+	align-items: center !important;
+	gap: 8px !important;
+	padding: 0 !important;
+}
+
+.purchase-expense-analyzer .pea-check {
+	margin: 0;
+	color: var(--pea-muted);
+	font-weight: 600;
+}
+
+.purchase-expense-analyzer input[type="checkbox"],
+.purchase-expense-analyzer .pea-fuzzy-field input[type="checkbox"],
+.purchase-expense-analyzer .pea-check input,
+.purchase-expense-analyzer [data-adjust-check] {
+	width: 15px !important;
+	height: 15px !important;
+	min-width: 15px !important;
+	min-height: 15px !important;
+	max-width: 15px !important;
+	max-height: 15px !important;
+	flex: 0 0 15px !important;
+	accent-color: var(--pea-iris);
+	appearance: auto !important;
+	-webkit-appearance: checkbox !important;
+	background: initial !important;
+	border-radius: 2px !important;
+	box-shadow: none !important;
+	transform: none !important;
+}
+
+.purchase-expense-analyzer .pea-btn,
+.purchase-expense-analyzer .pea-nav-btn,
+.purchase-expense-analyzer .pea-icon-btn,
+.purchase-expense-analyzer .pea-round-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	border: 1px solid var(--pea-hairline-2);
+	background: var(--pea-surface);
+	color: var(--pea-text);
+	cursor: pointer;
+	font-weight: 700;
+	transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.purchase-expense-analyzer .pea-btn {
+	height: 38px;
+	padding: 8px 16px;
+	border-radius: 999px;
+	font-size: 13px;
+	white-space: nowrap;
+}
+
+.purchase-expense-analyzer .pea-nav-btn {
+	height: 38px;
+	padding: 0 13px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.82);
+	box-shadow: var(--pea-shadow-card);
+	font-size: 13px;
+	white-space: nowrap;
+}
+
+.purchase-expense-analyzer .pea-btn:hover,
+.purchase-expense-analyzer .pea-nav-btn:hover,
+.purchase-expense-analyzer .pea-icon-btn:hover,
+.purchase-expense-analyzer .pea-round-btn:hover {
+	transform: translateY(-1px);
+	border-color: var(--pea-iris);
+	color: var(--pea-iris);
+}
+
+.purchase-expense-analyzer .pea-btn:disabled {
+	cursor: not-allowed;
+	opacity: 0.55;
+	transform: none;
+}
+
+.purchase-expense-analyzer .pea-btn-primary {
+	border-color: transparent;
+	background: linear-gradient(150deg, var(--pea-iris), var(--pea-iris-deep));
+	color: #fff !important;
+	box-shadow: 0 6px 18px rgba(109, 94, 246, 0.38);
+}
+
+.purchase-expense-analyzer .pea-btn-primary:hover,
+.purchase-expense-analyzer .pea-btn-primary:disabled,
+.purchase-expense-analyzer .pea-btn-primary *,
+.purchase-expense-analyzer .btn-primary,
+.purchase-expense-analyzer .btn-primary *,
+.purchase-expense-analyzer .pea-create-je-btn,
+.purchase-expense-analyzer .pea-create-je-btn *,
+.purchase-expense-analyzer .create-journal-entry-btn,
+.purchase-expense-analyzer .create-journal-entry-btn * {
+	color: #fff !important;
+}
+
+.purchase-expense-analyzer .pea-btn-primary .pea-icon,
+.purchase-expense-analyzer .btn-primary .pea-icon,
+.purchase-expense-analyzer .pea-create-je-btn .pea-icon,
+.purchase-expense-analyzer .create-journal-entry-btn .pea-icon {
+	fill: none;
+	stroke: currentColor;
+}
+
+.purchase-expense-analyzer .pea-search-btn,
+.purchase-expense-analyzer .pea-clear-btn {
+	width: 100%;
+	height: 44px !important;
+	min-height: 44px !important;
+	align-self: end !important;
+	white-space: nowrap !important;
+}
+
+.purchase-expense-analyzer .pea-btn-danger,
+.purchase-expense-analyzer .pea-danger-soft {
+	border-color: color-mix(in srgb, var(--pea-rose) 22%, transparent);
+	background: var(--pea-rose-bg);
+	color: var(--pea-rose);
+}
+
+.purchase-expense-analyzer .pea-icon-btn,
+.purchase-expense-analyzer .pea-round-btn {
+	width: 38px;
+	height: 38px;
+	padding: 0;
+	border-radius: 10px;
+}
+
+.purchase-expense-analyzer .pea-round-btn {
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	box-shadow: var(--pea-shadow-card);
+}
+
+.purchase-expense-analyzer .pea-icon {
+	width: 18px;
+	height: 18px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	flex: 0 0 auto;
+}
+
+.purchase-expense-analyzer .pea-loader {
+	display: none;
+	height: 3px;
+	margin-top: 14px;
+	border-radius: 999px;
+	background: var(--pea-brand-grad);
+	animation: pea-sweep 1.2s linear infinite;
+}
+
+.purchase-expense-analyzer .pea-filter-card.is-loading .pea-loader {
+	display: block;
+}
+
+@keyframes pea-sweep {
+	from {
+		transform: translateX(-18%);
+		opacity: 0.45;
+	}
+	to {
+		transform: translateX(18%);
+		opacity: 1;
+	}
+}
+
+.purchase-expense-analyzer .pea-pills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 18px;
+}
+
+.purchase-expense-analyzer .pea-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 6px 10px;
+	border: 1px solid var(--pea-hairline-2);
+	border-radius: 8px;
+	background: #f5f6f9;
+	font-size: 12.5px;
+}
+
+.purchase-expense-analyzer .pea-pill span {
+	color: var(--pea-muted);
+}
+
+.purchase-expense-analyzer .pea-pill b {
+	color: var(--pea-text);
+	font-weight: 700;
+}
+
+.purchase-expense-analyzer .pea-metrics {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 14px;
+}
+
+.purchase-expense-analyzer .pea-metric {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 20px;
+}
+
+.purchase-expense-analyzer .pea-metric-icon {
+	width: 52px;
+	height: 52px;
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	background: var(--pea-cyan-tint);
+	color: var(--pea-cyan);
+}
+
+.purchase-expense-analyzer .pea-metric-1 .pea-metric-icon {
+	background: var(--pea-iris-tint);
+	color: var(--pea-iris);
+}
+
+.purchase-expense-analyzer .pea-metric-3 .pea-metric-icon {
+	background: var(--pea-amber-bg);
+	color: var(--pea-amber);
+}
+
+.purchase-expense-analyzer .pea-metric-label {
+	color: var(--pea-text);
+	font-weight: 750;
+}
+
+.purchase-expense-analyzer .pea-metric-value {
+	margin-top: 3px;
+	color: var(--pea-cyan);
+	font-family: var(--pea-font-mono);
+	font-size: 28px;
+	font-weight: 750;
+	line-height: 1.1;
+}
+
+.purchase-expense-analyzer .pea-metric-sub,
+.purchase-expense-analyzer .pea-card-head span,
+.purchase-expense-analyzer .pea-panel-head p {
+	color: var(--pea-muted);
+	font-size: 12.5px;
+}
+
+.purchase-expense-analyzer .pea-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 16px;
+	align-items: start;
+}
+
+.purchase-expense-analyzer .pea-card-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 15px 18px;
+	border-bottom: 1px solid var(--pea-hairline);
+	background: var(--pea-surface-2);
+}
+
+.purchase-expense-analyzer .pea-head-actions {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.purchase-expense-analyzer .pea-card-head h2 {
+	margin: 0;
+	color: var(--pea-text);
+	font-size: 16px;
+	font-weight: 760;
+	letter-spacing: -0.02em;
+}
+
+.purchase-expense-analyzer .pea-table-wrap {
+	overflow: auto;
+}
+
+.purchase-expense-analyzer .pea-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 13px;
+}
+
+.purchase-expense-analyzer [data-selected-items] .pea-table {
+	table-layout: auto;
+	min-width: 0;
+}
+
+.purchase-expense-analyzer [data-selected-items] .pea-table th,
+.purchase-expense-analyzer [data-selected-items] .pea-table td {
+	white-space: normal;
+}
+
+.purchase-expense-analyzer .pea-table th {
+	padding: 11px 14px;
+	border-bottom: 1px solid var(--pea-hairline);
+	background: var(--pea-surface-2);
+	color: var(--pea-muted);
+	font-size: 11px;
+	font-weight: 800;
+	letter-spacing: 0.08em;
+	text-align: left;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.purchase-expense-analyzer .pea-table td {
+	padding: 12px 14px;
+	border-bottom: 1px solid var(--pea-hairline);
+	color: var(--pea-muted);
+	vertical-align: middle;
+}
+
+.purchase-expense-analyzer .pea-table tbody tr {
+	cursor: pointer;
+	transition: background 0.18s ease;
+}
+
+.purchase-expense-analyzer .pea-table tbody tr:hover {
+	background: var(--pea-iris-tint);
+}
+
+.purchase-expense-analyzer .pea-table tr:last-child td {
+	border-bottom: 0;
+}
+
+.purchase-expense-analyzer .pea-total-row {
+	cursor: default !important;
+	background: var(--pea-surface-2);
+}
+
+.purchase-expense-analyzer .pea-right {
+	text-align: right !important;
+}
+
+.purchase-expense-analyzer .pea-center {
+	text-align: center !important;
+}
+
+.purchase-expense-analyzer .pea-mono,
+.purchase-expense-analyzer .pea-code,
+.purchase-expense-analyzer .pea-amount {
+	font-family: var(--pea-font-mono);
+	font-variant-numeric: tabular-nums;
+}
+
+.purchase-expense-analyzer .pea-code,
+.purchase-expense-analyzer .pea-strong {
+	color: var(--pea-text);
+	font-weight: 700;
+}
+
+.purchase-expense-analyzer .pea-item-code-cell {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 8px;
+	min-width: 82px;
+}
+
+.purchase-expense-analyzer .pea-inline-delete {
+	width: 30px;
+	height: 30px;
+	min-width: 30px;
+	min-height: 30px;
+	border-radius: 10px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.purchase-expense-analyzer .pea-inline-delete .pea-icon {
+	width: 15px;
+	height: 15px;
+}
+
+.purchase-expense-analyzer .pea-amount {
+	color: var(--pea-cyan);
+	font-weight: 700;
+}
+
+.purchase-expense-analyzer .pea-linkish {
+	color: var(--pea-iris) !important;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+	font-weight: 700;
+}
+
+.purchase-expense-analyzer .pea-warning-text {
+	color: var(--pea-amber) !important;
+	font-weight: 800;
+}
+
+.purchase-expense-analyzer .pea-muted-row {
+	opacity: 0.72;
+}
+
+.purchase-expense-analyzer .pea-muted-text {
+	color: var(--pea-faint);
+}
+
+.purchase-expense-analyzer .pea-stock-chip {
+	display: inline-flex;
+	margin: 2px 4px 2px 0;
+	padding: 3px 7px;
+	border: 1px solid #dbe4ee;
+	border-radius: 999px;
+	background: #f8fafc;
+	color: #334155;
+	font-size: 12px;
+	font-weight: 650;
+	white-space: nowrap;
+}
+
+.purchase-expense-analyzer .pea-stock-stack {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
+}
+
+.purchase-expense-analyzer .pea-stock-total {
+	display: inline-flex;
+	align-items: center;
+	margin: 2px 0;
+	padding: 3px 8px;
+	border: 1px solid #a5b4fc;
+	border-radius: 999px;
+	background: #eef2ff;
+	color: #4338ca;
+	font-size: 12px;
+	font-weight: 900;
+	white-space: nowrap;
+}
+
+.purchase-expense-analyzer .stock-chip:not(.total),
+.purchase-expense-analyzer .warehouse-stock-pill {
+	background: #f8fafc !important;
+	border: 1px solid #dbe4ee !important;
+	color: #334155 !important;
+}
+
+.purchase-expense-analyzer .stock-chip.total,
+.purchase-expense-analyzer .pea-stock-chip-total,
+.purchase-expense-analyzer .warehouse-total-pill,
+.purchase-expense-analyzer .pea-stock-total {
+	background: #eef2ff !important;
+	border: 1px solid #a5b4fc !important;
+	color: #4338ca !important;
+	font-weight: 900 !important;
+}
+
+.purchase-expense-analyzer .pea-doc-chip-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+.purchase-expense-analyzer .pea-doc-chip {
+	display: inline-flex;
+	align-items: center;
+	padding: 3px 8px;
+	border: 1px solid var(--pea-hairline);
+	border-radius: 999px;
+	background: var(--pea-surface-2);
+	color: var(--pea-primary);
+	font-size: 12px;
+	font-weight: 800;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.purchase-expense-analyzer .pea-doc-chip:hover {
+	border-color: var(--pea-primary);
+	text-decoration: none;
+}
+
+.purchase-expense-analyzer .pea-empty {
+	display: grid;
+	justify-items: center;
+	gap: 4px;
+	padding: 36px 18px;
+	color: var(--pea-muted);
+	text-align: center;
+}
+
+.purchase-expense-analyzer .pea-empty strong {
+	color: var(--pea-text);
+	font-size: 15px;
+}
+
+.purchase-expense-analyzer .pea-inline-loader {
+	width: 44px;
+	height: 3px;
+	margin-bottom: 8px;
+	border-radius: 999px;
+	background: var(--pea-brand-grad);
+	animation: pea-sweep 1.2s linear infinite;
+}
+
+.purchase-expense-analyzer .pea-backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 1040;
+	display: none;
+	background: rgba(10, 13, 19, 0.42);
+	backdrop-filter: blur(8px);
+}
+
+.purchase-expense-analyzer .pea-backdrop.is-active {
+	display: block;
+}
+
+.purchase-expense-analyzer .pea-drawer {
+	position: fixed;
+	top: 0;
+	right: 0;
+	z-index: 1050;
+	width: min(720px, 100%);
+	height: 100vh;
+	border-left: 1px solid var(--pea-hairline);
+	background: var(--pea-surface);
+	box-shadow: var(--pea-shadow-pop);
+	transform: translateX(104%);
+	transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+}
+
+.purchase-expense-analyzer .pea-drawer.is-active {
+	transform: none;
+}
+
+.purchase-expense-analyzer .pea-panel-head {
+	position: relative;
+	display: flex;
+	justify-content: space-between;
+	gap: 14px;
+	padding: 20px;
+	border-bottom: 1px solid var(--pea-hairline);
+	background: var(--pea-surface-2);
+}
+
+.purchase-expense-analyzer .pea-panel-head h3 {
+	margin: 0;
+	color: var(--pea-text);
+	font-size: 18px;
+	font-weight: 760;
+}
+
+.purchase-expense-analyzer .pea-panel-head p {
+	margin: 6px 0 0;
+}
+
+.purchase-expense-analyzer .pea-panel-body {
+	display: grid;
+	gap: 16px;
+	padding: 20px;
+	overflow: auto;
+}
+
+.purchase-expense-analyzer .pea-mini-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 10px;
+}
+
+.purchase-expense-analyzer .pea-mini {
+	padding: 13px;
+	border: 1px solid var(--pea-hairline);
+	border-radius: 10px;
+	background: var(--pea-surface-2);
+}
+
+.purchase-expense-analyzer .pea-mini span {
+	color: var(--pea-faint);
+	font-size: 10px;
+	font-weight: 800;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+}
+
+.purchase-expense-analyzer .pea-mini b {
+	display: block;
+	margin-top: 4px;
+	color: var(--pea-cyan);
+	font-family: var(--pea-font-mono);
+	font-size: 16px;
+}
+
+.purchase-expense-analyzer .pea-drawer-table {
+	min-width: 1180px;
+}
+
+.purchase-expense-analyzer .pea-drawer-section-title {
+	margin: 18px 0 10px;
+	font-size: 15px;
+	font-weight: 900;
+}
+
+.purchase-expense-analyzer .pea-status {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 9px;
+	border-radius: 999px;
+	background: var(--pea-ok-bg);
+	color: var(--pea-ok);
+	font-size: 11px;
+	font-weight: 800;
+}
+
+.purchase-expense-analyzer .pea-status::before {
+	content: "";
+	width: 5px;
+	height: 5px;
+	border-radius: 50%;
+	background: currentColor;
+}
+
+.purchase-expense-analyzer .pea-modal-wrap {
+	position: fixed;
+	inset: 0;
+	z-index: 1060;
+	display: none;
+	place-items: center;
+	padding: 20px;
+}
+
+.purchase-expense-analyzer .pea-modal-wrap.is-active {
+	display: grid;
+}
+
+.purchase-expense-analyzer .pea-modal {
+	position: relative;
+	width: min(1320px, 92vw) !important;
+	max-width: 92vw !important;
+	max-height: 92vh;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border: 1px solid var(--pea-hairline);
+	border-radius: 14px;
+	background: var(--pea-surface);
+	box-shadow: var(--pea-shadow-pop);
+}
+
+.purchase-expense-analyzer .pea-choice-modal {
+	width: min(760px, 92vw) !important;
+}
+
+.purchase-expense-analyzer .pea-choice-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px;
+	padding: 0 22px 22px;
+}
+
+.purchase-expense-analyzer .pea-choice-card {
+	display: grid;
+	gap: 8px;
+	min-height: 112px;
+	padding: 18px;
+	border: 1px solid var(--pea-hairline);
+	border-radius: 12px;
+	background: var(--pea-surface-2);
+	color: var(--pea-text);
+	text-align: left;
+	box-shadow: none;
+	transition: border-color .16s ease, transform .16s ease, box-shadow .16s ease;
+}
+
+.purchase-expense-analyzer .pea-choice-card:hover {
+	border-color: var(--pea-iris);
+	box-shadow: var(--pea-shadow-soft);
+	transform: translateY(-1px);
+}
+
+.purchase-expense-analyzer .pea-choice-card b {
+	font-size: 15px;
+	font-weight: 800;
+}
+
+.purchase-expense-analyzer .pea-choice-card span {
+	color: var(--pea-muted);
+	font-size: 12.5px;
+	line-height: 1.45;
+}
+
+.purchase-expense-analyzer .pea-modal-close {
+	position: absolute;
+	top: 16px;
+	right: 16px;
+	z-index: 3;
+}
+
+.purchase-expense-analyzer .pea-modal-body {
+	display: grid;
+	gap: 16px;
+	padding: 22px;
+	overflow: auto;
+	max-height: calc(92vh - 154px);
+}
+
+.purchase-expense-analyzer .pea-form-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 14px;
+}
+
+.purchase-expense-analyzer .pea-journal-preview {
+	min-height: 320px;
+	max-height: 430px !important;
+	overflow: auto !important;
+	border: 1px solid var(--pea-hairline);
+	border-radius: 10px;
+}
+
+.purchase-expense-analyzer .pea-journal-preview thead th {
+	position: sticky !important;
+	top: 0 !important;
+	z-index: 5 !important;
+	background: var(--pea-surface-2, #f8f9fb) !important;
+}
+
+.purchase-expense-analyzer .pea-journal-table {
+	min-width: 1050px !important;
+}
+
+.purchase-expense-analyzer .pea-entry-table th:first-child,
+.purchase-expense-analyzer .pea-entry-table td:first-child,
+.purchase-expense-analyzer .pea-journal-table th:first-child,
+.purchase-expense-analyzer .pea-journal-table td:first-child {
+	width: 56px !important;
+	min-width: 56px !important;
+	max-width: 56px !important;
+	text-align: center !important;
+	padding-left: 10px !important;
+	padding-right: 10px !important;
+}
+
+.purchase-expense-analyzer .pea-journal-table th:nth-child(2),
+.purchase-expense-analyzer .pea-journal-table td:nth-child(2) {
+	width: 320px !important;
+	min-width: 320px !important;
+	max-width: 360px !important;
+}
+
+.purchase-expense-analyzer .pea-journal-table th:nth-child(3),
+.purchase-expense-analyzer .pea-journal-table td:nth-child(3) {
+	width: 180px !important;
+	min-width: 180px !important;
+	max-width: 220px !important;
+}
+
+.purchase-expense-analyzer .pea-journal-table th:nth-child(4),
+.purchase-expense-analyzer .pea-journal-table td:nth-child(4),
+.purchase-expense-analyzer .pea-journal-table th:nth-child(5),
+.purchase-expense-analyzer .pea-journal-table td:nth-child(5),
+.purchase-expense-analyzer .pea-journal-table th:nth-child(6),
+.purchase-expense-analyzer .pea-journal-table td:nth-child(6) {
+	width: 180px !important;
+	min-width: 180px !important;
+	max-width: 200px !important;
+}
+
+.purchase-expense-analyzer .pea-journal-table th:nth-child(7),
+.purchase-expense-analyzer .pea-journal-table td:nth-child(7) {
+	width: 180px !important;
+	min-width: 180px !important;
+	max-width: 210px !important;
+}
+
+.purchase-expense-analyzer .pea-journal-table th:nth-child(8),
+.purchase-expense-analyzer .pea-journal-table td:nth-child(8) {
+	width: 90px !important;
+	min-width: 90px !important;
+	max-width: 90px !important;
+}
+
+.purchase-expense-analyzer .pea-input-help {
+	margin-top: 6px;
+	color: var(--pea-faint);
+	font-size: 11px;
+	font-weight: 700;
+	white-space: normal;
+}
+
+.purchase-expense-analyzer .pea-issue-preview {
+	min-height: 280px;
+}
+
+.purchase-expense-analyzer .pea-journal-toolbar {
+	display: flex;
+	justify-content: flex-end;
+}
+
+.purchase-expense-analyzer .pea-adjustment-summary {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 10px;
+}
+
+.purchase-expense-analyzer .pea-adjustment-summary:empty {
+	display: none;
+}
+
+.purchase-expense-analyzer .pea-summary-card {
+	padding: 12px;
+	border: 1px solid var(--pea-hairline);
+	border-radius: 10px;
+	background: var(--pea-surface-2);
+	min-width: 0;
+}
+
+.purchase-expense-analyzer .pea-summary-card span {
+	display: block;
+	color: var(--pea-faint);
+	font-size: 10px;
+	font-weight: 800;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+}
+
+.purchase-expense-analyzer .pea-summary-card b {
+	display: block;
+	margin-top: 5px;
+	color: var(--pea-cyan);
+	font-family: var(--pea-font-mono);
+	font-size: 14px;
+	overflow-wrap: anywhere;
+}
+
+.purchase-expense-analyzer .pea-summary-card.is-ok {
+	border-color: color-mix(in srgb, var(--pea-ok) 24%, transparent);
+	background: var(--pea-ok-bg);
+}
+
+.purchase-expense-analyzer .pea-input-small {
+	width: 150px;
+	text-align: right;
+}
+
+.purchase-expense-analyzer .pea-preview-copy {
+	color: var(--pea-muted);
+	font-size: 12px;
+	white-space: normal;
+	min-width: 190px;
+}
+
+.purchase-expense-analyzer .pea-preview-copy b {
+	color: var(--pea-cyan);
+	font-family: var(--pea-font-mono);
+}
+
+.purchase-expense-analyzer .pea-warning {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	padding: 11px 12px;
+	border: 1px solid color-mix(in srgb, var(--pea-amber) 24%, transparent);
+	border-radius: 10px;
+	background: var(--pea-amber-bg);
+	color: var(--pea-amber);
+	font-weight: 700;
+}
+
+.purchase-expense-analyzer .pea-modal-foot {
+	position: sticky;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 16px 22px;
+	border-top: 1px solid var(--pea-hairline);
+	background: var(--pea-surface-2);
+}
+
+.purchase-expense-analyzer .pea-foot-actions {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.purchase-expense-analyzer .pea-total {
+	color: var(--pea-cyan);
+	font-family: var(--pea-font-mono);
+	font-weight: 800;
+	white-space: nowrap;
+}
+
+@media (max-width: 1200px) {
+	.purchase-expense-analyzer .pea-filter-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.purchase-expense-analyzer .pea-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.purchase-expense-analyzer .pea-adjustment-summary {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+@media (max-width: 900px) {
+	.purchase-expense-analyzer {
+		margin: -10px;
+	}
+
+	.purchase-expense-analyzer .pea-hero {
+		padding: 22px 20px 32px;
+	}
+
+	.purchase-expense-analyzer .pea-content {
+		padding: 20px;
+	}
+
+	.purchase-expense-analyzer .pea-metrics {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.purchase-expense-analyzer .pea-title-row h1 {
+		font-size: 36px;
+	}
+}
+
+@media (max-width: 640px) {
+	.purchase-expense-analyzer .pea-filter-grid,
+	.purchase-expense-analyzer .pea-metrics,
+	.purchase-expense-analyzer .pea-form-grid,
+	.purchase-expense-analyzer .pea-mini-grid,
+	.purchase-expense-analyzer .pea-adjustment-summary {
+		grid-template-columns: 1fr;
+	}
+
+	.purchase-expense-analyzer .pea-title-row {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.purchase-expense-analyzer .pea-header-actions {
+		justify-content: flex-start;
+		flex-wrap: wrap;
+	}
+
+	.purchase-expense-analyzer .pea-title-row h1 {
+		font-size: 32px;
+	}
+
+	.purchase-expense-analyzer .pea-card-head,
+	.purchase-expense-analyzer .pea-modal-foot,
+	.purchase-expense-analyzer .pea-foot-actions {
+		align-items: stretch;
+		flex-direction: column;
+	}
+
+	.purchase-expense-analyzer .pea-table {
+		min-width: 760px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.purchase-expense-analyzer *,
+	.purchase-expense-analyzer *::before,
+	.purchase-expense-analyzer *::after {
+		animation: none !important;
+		transition: none !important;
+	}
+}
+
+/* Strong ERPNext Desk layout overrides for this page only. */
+body[data-route="purchase-expense-analyzer"] .layout-main-section-wrapper,
+body[data-route="purchase-expense-analyzer"] .layout-main-section,
+body[data-route="purchase-expense-analyzer"] .layout-main,
+body[data-route="purchase-expense-analyzer"] .page-body,
+body[data-route="purchase-expense-analyzer"] .page-content,
+body[data-route="purchase-expense-analyzer"] .page-container,
+body.purchase-expense-analyzer-route .layout-main-section-wrapper,
+body.purchase-expense-analyzer-route .layout-main-section,
+body.purchase-expense-analyzer-route .layout-main,
+body.purchase-expense-analyzer-route .page-body,
+body.purchase-expense-analyzer-route .page-content,
+body.purchase-expense-analyzer-route .page-container,
+body.purchase-expense-analyzer-route .container-fluid,
+.pea-full-width-host {
+	width: 100% !important;
+	max-width: none !important;
+	min-width: 0 !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+	flex: 1 1 auto !important;
+}
+
+body[data-route="purchase-expense-analyzer"] .container,
+body[data-route="purchase-expense-analyzer"] .container-fluid,
+body[data-route="purchase-expense-analyzer"] .layout-main,
+body[data-route="purchase-expense-analyzer"] .page-body,
+body.purchase-expense-analyzer-route .container {
+	width: 100% !important;
+	max-width: none !important;
+}
+
+body.purchase-expense-analyzer-route .container-fluid,
+body.purchase-expense-analyzer-route .layout-main,
+body.purchase-expense-analyzer-route .page-body {
+	width: 100% !important;
+	max-width: none !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+}
+
+.purchase-expense-analyzer {
+	width: 100vw !important;
+	max-width: none !important;
+	min-width: 0 !important;
+	margin-top: -15px !important;
+	margin-left: calc(50% - 50vw) !important;
+	margin-right: calc(50% - 50vw) !important;
+	overflow-x: hidden !important;
+}
+
+.purchase-expense-analyzer .pea-hero,
+.purchase-expense-analyzer .pea-hero-inner,
+.purchase-expense-analyzer .pea-content,
+.purchase-expense-analyzer .pea-filter-card,
+.purchase-expense-analyzer .pea-metrics,
+.purchase-expense-analyzer .pea-grid,
+.purchase-expense-analyzer .pea-main-grid,
+.purchase-expense-analyzer .pea-card {
+	width: 100% !important;
+	max-width: none !important;
+}
+
+.purchase-expense-analyzer .pea-hero {
+	padding: 28px 32px 38px !important;
+}
+
+.purchase-expense-analyzer .pea-content {
+	margin: 0 !important;
+	padding: 28px 32px 34px !important;
+}
+
+.purchase-expense-analyzer .pea-filter-grid {
+	display: grid !important;
+	grid-template-columns:
+		minmax(240px, 1.05fr)
+		minmax(210px, 0.9fr)
+		minmax(360px, 2.2fr)
+		minmax(180px, 0.85fr)
+		minmax(150px, auto)
+		minmax(100px, auto) !important;
+	gap: 16px !important;
+	align-items: end !important;
+	width: 100% !important;
+}
+
+.purchase-expense-analyzer .pea-field,
+.purchase-expense-analyzer .pea-control {
+	min-width: 0 !important;
+	display: flex !important;
+	flex-direction: column !important;
+	justify-content: flex-end !important;
+}
+
+.purchase-expense-analyzer .pea-control .frappe-control {
+	margin: 0 !important;
+}
+
+.purchase-expense-analyzer .pea-control .form-group,
+.purchase-expense-analyzer .pea-control .control-input-wrapper,
+.purchase-expense-analyzer .pea-control .control-input {
+	margin: 0 !important;
+	width: 100% !important;
+}
+
+.purchase-expense-analyzer .pea-field label:first-child,
+.purchase-expense-analyzer .pea-control .control-label {
+	height: 18px !important;
+	line-height: 18px !important;
+	margin: 0 0 7px 0 !important;
+}
+
+.purchase-expense-analyzer .pea-field input,
+.purchase-expense-analyzer .pea-field select,
+.purchase-expense-analyzer .frappe-control input,
+.purchase-expense-analyzer .control-input input,
+.purchase-expense-analyzer .control-input select {
+	height: 44px !important;
+	min-height: 44px !important;
+	width: 100% !important;
+	box-sizing: border-box !important;
+}
+
+.purchase-expense-analyzer .pea-check-field {
+	height: 70px !important;
+}
+
+.purchase-expense-analyzer .pea-check {
+	height: 44px !important;
+	display: flex !important;
+	align-items: center !important;
+	gap: 8px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+.purchase-expense-analyzer .pea-search-btn,
+.purchase-expense-analyzer .pea-clear-btn {
+	height: 44px !important;
+	min-height: 44px !important;
+	align-self: end !important;
+	white-space: nowrap !important;
+	padding-left: 16px !important;
+	padding-right: 16px !important;
+}
+
+.purchase-expense-analyzer .pea-metrics {
+	display: grid !important;
+	grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+	gap: 16px !important;
+}
+
+.purchase-expense-analyzer .pea-grid,
+.purchase-expense-analyzer .pea-main-grid {
+	display: block !important;
+	grid-template-columns: none !important;
+	gap: 18px !important;
+	width: 100% !important;
+	max-width: none !important;
+}
+
+.purchase-expense-analyzer .pea-page,
+.purchase-expense-analyzer .pea-content,
+.purchase-expense-analyzer .pea-main,
+.purchase-expense-analyzer .pea-section,
+.purchase-expense-analyzer .pea-selected-items-section,
+.purchase-expense-analyzer .pea-selected-items-card,
+.purchase-expense-analyzer .selected-items-card {
+	display: block !important;
+	width: 100% !important;
+	max-width: none !important;
+	min-width: 0 !important;
+	flex: 1 1 100% !important;
+	grid-column: 1 / -1 !important;
+}
+
+.purchase-expense-analyzer .pea-selected-items-card {
+	overflow: hidden !important;
+}
+
+.purchase-expense-analyzer .pea-selected-items-card .pea-table-wrap,
+.purchase-expense-analyzer .pea-table-wrap[data-selected-items],
+.purchase-expense-analyzer .table-wrap {
+	width: 100% !important;
+	max-width: none !important;
+	overflow-x: auto !important;
+}
+
+.purchase-expense-analyzer .pea-selected-items-card table,
+.purchase-expense-analyzer .pea-table-wrap[data-selected-items] table,
+.purchase-expense-analyzer table {
+	width: 100% !important;
+	max-width: none !important;
+}
+
+.purchase-expense-analyzer table th,
+.purchase-expense-analyzer table td {
+	padding: 10px 12px !important;
+	line-height: 1.25 !important;
+	vertical-align: middle !important;
+}
+
+.purchase-expense-analyzer .pea-drawer,
+.purchase-expense-analyzer .details-drawer,
+.purchase-expense-analyzer .pea-detail-drawer {
+	width: min(980px, 96vw) !important;
+	max-width: 980px !important;
+}
+
+.purchase-expense-analyzer .pea-modal,
+.purchase-expense-analyzer .entry-modal,
+.purchase-expense-analyzer .journal-modal {
+	width: min(1360px, 96vw) !important;
+	max-width: 1360px !important;
+}
+
+.purchase-expense-analyzer .pea-drawer table,
+.purchase-expense-analyzer .details-drawer table,
+.purchase-expense-analyzer .pea-drawer-table,
+.purchase-expense-analyzer .pea-detail-table {
+	width: 100% !important;
+	min-width: 760px !important;
+}
+
+.purchase-expense-analyzer .pea-journal-table,
+.purchase-expense-analyzer .pea-entry-table,
+.purchase-expense-analyzer .pea-popup-table {
+	table-layout: fixed !important;
+	width: 100% !important;
+	min-width: 980px !important;
+}
+
+.purchase-expense-analyzer .pea-journal-preview,
+.purchase-expense-analyzer .pea-entry-table-wrap,
+.purchase-expense-analyzer .pea-popup-table-wrap {
+	max-height: 420px !important;
+	min-height: 260px !important;
+	overflow: auto !important;
+}
+
+.purchase-expense-analyzer .pea-table-wrap,
+.purchase-expense-analyzer .pea-drawer-table-wrap,
+.purchase-expense-analyzer .pea-entry-table-wrap {
+	overflow-x: auto !important;
+}
+
+.purchase-expense-analyzer .pea-entry-table th:first-child,
+.purchase-expense-analyzer .pea-entry-table td:first-child,
+.purchase-expense-analyzer .pea-journal-table th:first-child,
+.purchase-expense-analyzer .pea-journal-table td:first-child,
+.purchase-expense-analyzer .pea-popup-table th:first-child,
+.purchase-expense-analyzer .pea-popup-table td:first-child {
+	width: 50px !important;
+	min-width: 50px !important;
+	max-width: 50px !important;
+	text-align: center !important;
+	padding-left: 8px !important;
+	padding-right: 8px !important;
+}
+
+.purchase-expense-analyzer .pea-journal-table th:nth-child(2),
+.purchase-expense-analyzer .pea-journal-table td:nth-child(2),
+.purchase-expense-analyzer .pea-entry-table th:nth-child(2),
+.purchase-expense-analyzer .pea-entry-table td:nth-child(2),
+.purchase-expense-analyzer .pea-popup-table th:nth-child(2),
+.purchase-expense-analyzer .pea-popup-table td:nth-child(2) {
+	width: 260px !important;
+	min-width: 260px !important;
+	max-width: 260px !important;
+}
+
+.purchase-expense-analyzer .pea-entry-table th:nth-child(3),
+.purchase-expense-analyzer .pea-entry-table td:nth-child(3),
+.purchase-expense-analyzer .pea-journal-table th:nth-child(3),
+.purchase-expense-analyzer .pea-journal-table td:nth-child(3) {
+	width: 150px !important;
+	min-width: 150px !important;
+	max-width: 150px !important;
+}
+
+.purchase-expense-analyzer .pea-entry-table th:nth-child(4),
+.purchase-expense-analyzer .pea-entry-table td:nth-child(4),
+.purchase-expense-analyzer .pea-journal-table th:nth-child(4),
+.purchase-expense-analyzer .pea-journal-table td:nth-child(4) {
+	width: 140px !important;
+	min-width: 140px !important;
+	max-width: 150px !important;
+}
+
+.purchase-expense-analyzer .pea-entry-table th:nth-child(5),
+.purchase-expense-analyzer .pea-entry-table td:nth-child(5),
+.purchase-expense-analyzer .pea-journal-table th:nth-child(5),
+.purchase-expense-analyzer .pea-journal-table td:nth-child(5) {
+	width: 150px !important;
+	min-width: 150px !important;
+	max-width: 160px !important;
+}
+
+.purchase-expense-analyzer .pea-entry-table th:nth-child(6),
+.purchase-expense-analyzer .pea-entry-table td:nth-child(6),
+.purchase-expense-analyzer .pea-journal-table th:nth-child(6),
+.purchase-expense-analyzer .pea-journal-table td:nth-child(6) {
+	width: 160px !important;
+	min-width: 160px !important;
+	max-width: 170px !important;
+}
+
+.purchase-expense-analyzer .pea-entry-table th:nth-child(7),
+.purchase-expense-analyzer .pea-entry-table td:nth-child(7),
+.purchase-expense-analyzer .pea-journal-table th:nth-child(7),
+.purchase-expense-analyzer .pea-journal-table td:nth-child(7) {
+	width: 180px !important;
+	min-width: 170px !important;
+	max-width: 190px !important;
+}
+
+.purchase-expense-analyzer .pea-entry-table th:nth-child(8),
+.purchase-expense-analyzer .pea-entry-table td:nth-child(8),
+.purchase-expense-analyzer .pea-journal-table th:nth-child(8),
+.purchase-expense-analyzer .pea-journal-table td:nth-child(8) {
+	width: 80px !important;
+	min-width: 80px !important;
+	max-width: 80px !important;
+}
+
+.purchase-expense-analyzer .pea-journal-table th,
+.purchase-expense-analyzer .pea-journal-table td,
+.purchase-expense-analyzer .pea-drawer-table th,
+.purchase-expense-analyzer .pea-drawer-table td,
+.purchase-expense-analyzer .pea-drawer th,
+.purchase-expense-analyzer .pea-drawer td,
+.purchase-expense-analyzer .details-drawer th,
+.purchase-expense-analyzer .details-drawer td,
+.purchase-expense-analyzer .pea-popup-table th,
+.purchase-expense-analyzer .pea-popup-table td {
+	padding: 8px 10px !important;
+	line-height: 1.2 !important;
+	vertical-align: middle !important;
+	white-space: normal !important;
+}
+
+.purchase-expense-analyzer .pea-journal-table thead th,
+.purchase-expense-analyzer .pea-entry-table thead th {
+	position: sticky !important;
+	top: 0 !important;
+	z-index: 2 !important;
+	background: #f8fafc !important;
+}
+
+@media (max-width: 1200px) {
+	.purchase-expense-analyzer .pea-filter-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	}
+}
+
+@media (max-width: 900px) {
+	.purchase-expense-analyzer .pea-metrics,
+	.purchase-expense-analyzer .pea-grid,
+	.purchase-expense-analyzer .pea-main-grid {
+		grid-template-columns: 1fr !important;
+	}
+}
+
+@media (max-width: 800px) {
+	.purchase-expense-analyzer .pea-filter-grid {
+		grid-template-columns: 1fr !important;
+	}
+
+	.purchase-expense-analyzer .pea-hero,
+	.purchase-expense-analyzer .pea-content {
+		padding-left: 18px !important;
+		padding-right: 18px !important;
+	}
+}

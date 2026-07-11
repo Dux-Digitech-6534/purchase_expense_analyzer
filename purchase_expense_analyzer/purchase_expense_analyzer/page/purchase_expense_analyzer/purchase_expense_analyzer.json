@@ -1,0 +1,20 @@
+{
+ "actions": [],
+ "allow_guest": 0,
+ "creation": "2026-06-23 00:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2026-06-23 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Purchase Expense Analyzer",
+ "name": "purchase-expense-analyzer",
+ "owner": "Administrator",
+ "page_name": "purchase-expense-analyzer",
+ "roles": [],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Purchase Expense Analyzer"
+}
