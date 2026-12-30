@@ -384,10 +384,10 @@ class PurchaseExpenseAnalyzer {
 		});
 		if (this.$root && this.$root.length) {
 			this.$root.css({
-				width: "100vw",
+				width: "100%",
 				"max-width": "none",
-				"margin-left": "calc(50% - 50vw)",
-				"margin-right": "calc(50% - 50vw)",
+				"margin-left": "0",
+				"margin-right": "0",
 			});
 		}
 	}
@@ -418,12 +418,12 @@ class PurchaseExpenseAnalyzer {
 				flex: 1 1 auto !important;
 			}
 			.purchase-expense-analyzer {
-				width: 100vw !important;
+				width: 100% !important;
 				max-width: none !important;
 				min-width: 0 !important;
 				margin-top: -15px !important;
-				margin-left: calc(50% - 50vw) !important;
-				margin-right: calc(50% - 50vw) !important;
+				margin-left: 0 !important;
+				margin-right: 0 !important;
 			}
 			.purchase-expense-analyzer .pea-hero,
 			.purchase-expense-analyzer .pea-hero-inner,
